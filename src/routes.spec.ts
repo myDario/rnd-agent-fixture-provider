@@ -10,6 +10,10 @@ test('GET /ping answers 200 {"pong":true}', () => {
   assert.deepEqual(answer('GET', '/ping'), { status: 200, body: { pong: true } })
 })
 
+test('GET /live answers 200 {"live":true}', () => {
+  assert.deepEqual(answer('GET', '/live'), { status: 200, body: { live: true } })
+})
+
 test('an unknown operation answers 404', () => {
   assert.equal(answer('GET', '/nope').status, 404)
 })
